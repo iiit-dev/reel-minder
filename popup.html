@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 320px;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            margin: 5px 0 0 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .time-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .time-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .time-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .time-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border-color: white;
+        }
+        
+        .custom-time {
+            margin-bottom: 20px;
+        }
+        
+        .custom-time label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .custom-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        .custom-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .custom-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            background: #f8f9ff;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .status.hidden {
+            display: none;
+        }
+        
+        .timer-display {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 Reel Minder</h1>
+        <p>Set your Instagram Reels time limit</p>
+    </div>
+    
+    <div class="time-options">
+        <button class="time-btn" data-minutes="5">5 min</button>
+        <button class="time-btn" data-minutes="10">10 min</button>
+        <button class="time-btn" data-minutes="15">15 min</button>
+        <button class="time-btn" data-minutes="30">30 min</button>
+    </div>
+    
+    <div class="custom-time">
+        <label for="customMinutes">Custom time (minutes):</label>
+        <input type="number" id="customMinutes" class="custom-input" placeholder="Enter minutes..." min="1" max="480">
+    </div>
+    
+    <div class="control-buttons">
+        <button id="startTimer" class="btn btn-primary">Start Timer</button>
+        <button id="stopTimer" class="btn btn-secondary">Stop Timer</button>
+    </div>
+    
+    <div id="status" class="status hidden">
+        <div id="statusText">Timer not active</div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Reel Minder Icons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .icon-container {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .icon {
+            border: 1px solid #ccc;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Reel Minder Icon Generator</h1>
+    <p>Right-click on each icon and "Save image as..." to save as PNG files in the icons folder.</p>
+    
+    <div class="icon-container">
+        <canvas id="icon16" class="icon" width="16" height="16"></canvas>
+        <div>icon-16.png</div>
+    </div>
+    
+    <div class="icon-container">
+        <canvas id="icon32" class="icon" width="32" height="32"></canvas>
+        <div>icon-32.png</div>
+    </div>
+    
+    <div class="icon-container">
+        <canvas id="icon48" class="icon" width="48" height="48"></canvas>
+        <div>icon-48.png</div>
+    </div>
+    
+    <div class="icon-container">
+        <canvas id="icon128" class="icon" width="128" height="128"></canvas>
+        <div>icon-128.png</div>
+    </div>
+    
+    <script>
+        function drawIcon(canvasId, size) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Clock/timer symbol
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = Math.max(1, size / 16);
+            
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const radius = size * 0.3;
+            
+            // Clock circle
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Clock hands
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(centerX, centerY - radius * 0.6); // 12 o'clock
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(centerX + radius * 0.4, centerY); // 3 o'clock
+            ctx.stroke();
+            
+            // Center dot
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, size / 32, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+        
+        // Generate all icons
+        drawIcon('icon16', 16);
+        drawIcon('icon32', 32);
+        drawIcon('icon48', 48);
+        drawIcon('icon128', 128);
+    </script>
+</body>
+</html>
